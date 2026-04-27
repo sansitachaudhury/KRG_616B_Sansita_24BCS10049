@@ -1,0 +1,31 @@
+<html>
+<head>
+    <title>Form</title>
+</head>
+<body>
+<h2>Create Post</h2>
+<form id="form">
+    Title:<input type="text" id="title" required><br><br>
+    Body:<textarea id="body" required></textarea><br><br>
+    <button type="submit">Submit</button>
+</form>
+<script>
+document.getElementById("form").addEventListener("submit",function(e){
+    e.preventDefault();
+    const data={
+        title:document.getElementById("title").value,
+        body:document.getElementById("body").value
+    };
+    fetch("/posts",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.text())
+    .then(data => alert(data));
+});
+</script>
+</body>
+</html>
